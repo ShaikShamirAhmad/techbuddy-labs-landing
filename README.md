@@ -1,22 +1,22 @@
-# TechBuddy Labs — landing page concept
+# TechBuddy Labs — React landing page
 
-A responsive website concept for the TechBuddy Labs practical assessment. This is an independent demo, not an official company site.
+Independent web development assessment concept, not an official company site.
 
-## Run locally
-Open index.html directly or serve the project folder with a static web server (for example, `python -m http.server 8000`). No dependencies, build step, API key or package installation is required.
+## Local development
+Install Node.js, then run `npm ci` and `npm run dev`. Open http://127.0.0.1:8080.
+Run `npm run build` for a production build, then open `dist/index.html` directly.
 
-## Architecture
-- Semantic HTML5 for hero, services, process and contact section.
-- CSS custom properties, Grid/Flexbox, responsive breakpoints and reduced-motion support.
-- Vanilla JavaScript for mobile navigation, system-aware persistent theme selection, service preselection and validated contact form.
-- Original vector logo and illustrative product interface; no external fonts or stock imagery.
+## Structure
+- App.jsx: React function components for navigation, hero, services, process, contact and footer.
+- index.html, styles.css, mark.svg: source shell, responsive styles and logo.
+- build.mjs: esbuild configuration and static asset copying.
+- package.json and package-lock.json: dependency versions.
+- dist/: generated production files, excluded from source control.
+- .github/workflows/pages.yml: CI builds and deploys dist/ to GitHub Pages.
 
-## Contact form
-The static GitHub Pages review version uses a functioning form with validation, a confirmation reference, a downloadable test receipt, and a clear button; the most recent record is kept in session storage only. It **does not send email or collect live contacts**. Only enter synthetic test information.
-For a live-demo server submission, the form is prepared for Netlify Forms (enable form detection on a Netlify deploy, then redeploy). On a Netlify subdomain the JavaScript sends URL-encoded POST data to the site, reports the HTTP result, and retains the test receipt. Ensure the form appears in the dashboard and verify submissions before claiming that server delivery works. No real company recipient is configured.
+## Features
+Responsive navigation, persistent light/dark mode, keyboard access and reduced-motion support.
+Service links preselect the contact form. The form validates, saves synthetic test data in browser session storage, generates a downloadable receipt and can clear the inquiry. It does not send email or contact the actual company.
 
-## Review checklist
-- Mobile width: menu opens/closes and no horizontal scrolling.
-- Desktop width: hero, services and contact all align.
-- Theme: both color modes; preference survives a reload.
-- Contact: blank fields and invalid email fail validation; service links preselect; valid fictional data produces a receipt and clear works.
+## Hosting
+GitHub Pages is set to GitHub Actions; the workflow installs locked dependencies, runs the build and publishes the dist artifact.
